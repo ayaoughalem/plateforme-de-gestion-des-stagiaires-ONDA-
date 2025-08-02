@@ -1,0 +1,488 @@
+header {
+  left: 220px;
+  width: calc(100% - 220px);
+}
+
+.sidebar {
+  position: fixed;
+  height: 100%;
+  width: 220px;
+  background-image: linear-gradient(-45deg, #007bff 0%, #04befe 100%);
+  padding: 0px 22px 0px 22px;
+  z-index: 99;
+  transition: all 0.4s ease;
+}
+
+.sidebar a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.menu-items {
+  position: absolute;
+  height: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column; /* Set flex-direction to column */
+  align-items: center; /* Center items horizontally */
+  justify-content: flex-start; /* Align items to the top */
+}
+
+.item a,
+.submenu-item {
+  padding: 16px;
+  display: inline-block;
+  width: 175px;
+  border-radius: 12px;
+}
+
+.item i {
+  font-size: 12px;
+}
+
+.item a:hover,
+.submenu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.item.active a {
+  background: rgba(255, 255, 255, 0.2);
+  pointer-events: none; /* Disable pointer events on the active element */
+}
+
+.submenu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sidebar.close ~ .main {
+  margin-left: 70px;
+}
+
+.sidebar.close ~ header {
+  left: 70px;
+  width: calc(100% - 70px);
+}
+
+.sidebar.close {
+  width: 70px;
+  padding: 0px;
+}
+
+.sidebar.close .menu-content {
+  width: 100px;
+}
+
+.menu-items .submenu-item > i,
+.sidebar.close .menu-items .submenu-item > i ~ i,
+.sidebar.close #menu2 .menu-title i {
+  font-size: 12px;
+  margin: 0 auto;
+}
+
+.sidebar.close .menu-items .item a span,
+.sidebar.close .menu-items .submenu-item span span,
+#menu2 .menu-title span,
+.sidebar.close #menu2 .item span {
+  display: none;
+}
+
+#menu2 .menu-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background-color: #f5f5f5;
+  color: #666;
+  border-radius: 100%;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  margin-bottom: 10px;
+}
+
+#menu2 .menu-title i {
+  font-size: 14px;
+  margin: 0 auto;
+}
+
+#menu2 .menu-title:hover {
+  background-color: #e5e5e5;
+  color: #fff;
+}
+
+.sidebar.close #menu2 .menu-title {
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 10px;
+  margin-left: 22px;
+  text-align: center;
+}
+
+.sidebar.close #menu2 .menu-title i {
+  font-size: 12px;
+}
+
+.sidebar.close .menu-content .item a,
+.sidebar.close .menu-content .submenu-item {
+  width: 70px;
+}
+
+.sidebar.close .menu-items a i {
+  padding-left: 8px;
+}
+
+.navbar #sidebar-close {
+  cursor: pointer;
+  color: #333;
+  left: 0;
+}
+
+.navbar #sidebar-close:hover {
+  color: #666;
+}
+
+.sidebar i {
+  display: inline-block;
+  font-size: 18px;
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar.close .user-info {
+  width: 65px;
+  padding: 6px;
+}
+
+.sidebar.close .user-info img {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+}
+
+.sidebar.close .user-info img:hover {
+  transform: scale(1.1);
+}
+
+.sidebar.close .user-info .user-details,
+.sidebar.close .user-info .user-name {
+  display: none;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  width: 175px;
+  margin: 10px 0;
+  margin-left: 2px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.user-info img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-right: 10px;
+  transition: transform 0.4s ease-in-out;
+}
+
+.user-info:hover img {
+  transform: scale(1.1);
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-status {
+  font-size: 10px;
+  margin: 0;
+  color: #777;
+}
+
+.user-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+  width: 85px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-name[data-overflow] {
+  font-size: 11px;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.sidebar.close .menu-content .user-info:after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: #2ecc71;
+  border-radius: 100%;
+  margin-left: 5px;
+}
+
+.sidebar.close .tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #1e90ff;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  padding: 8px;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(100% + 10px);
+  opacity: 0;
+  transform: translateY(-50%) translateX(10px);
+  transition: opacity 0.3s, transform 0.3s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar.close .tooltip .tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 98%;
+  margin-top: -8px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent #1e90ff transparent transparent;
+}
+
+.sidebar.close .tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.sidebar.close .submenu-item.tooltip {
+  display: flex;
+}
+
+ul.menu-items > li.item:last-child:not(#menu2 li.item) {
+  position: absolute;
+  bottom: 110px;
+}
+
+.sidebar.close ul.menu-items > li.item:last-child:not(#menu2 li.item) {
+  position: absolute;
+  left: 0;
+  bottom: 80px;
+}
+
+@media screen and (max-width: 768px) {
+  .user-name {
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .user-name {
+    font-size: 14px;
+  }
+}
+
+#menu2{
+  display: none;
+}
+/* ====================== PATCH SCROLL SIDEBAR ====================== */
+/* 1) Le conteneur sidebar reste en colonne (haut -> liens -> bas) */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2) La liste .menu-items devient une zone scrollable bornée
+   - On garde position:absolute (déjà défini) mais on lui met top/bottom
+   - Adapter top/bottom si ton header/foot du menu sont plus grands */
+.menu-items {
+  top: 100px;           /* espace pour le bloc user-info + marge */
+  bottom: 130px;        /* espace pour Paramètres/Aide/Déconnexion (dernier item absolu) */
+  left: 0;
+  right: 0;
+  overflow-y: auto;     /* ✅ le scroll se fait ici */
+  align-items: stretch; /* évite l'alignement centré qui serre les éléments */
+  padding-right: 6px;   /* un peu d'espace pour la scrollbar */
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* Quand le sidebar est fermé (compact), on garde aussi le scroll */
+.sidebar.close .menu-items {
+  top: 70px;
+  bottom: 90px;
+  overflow-y: auto;
+}
+
+/* 3) Sous-menu Services : scroll indépendant + coupe des noms trop longs
+   - Applique cette classe à la UL (ou DIV) qui contient la liste des services sous "Stagiaires" */
+.submenu-services {
+  max-height: 50vh;     /* empêche de recouvrir le bas du sidebar */
+  overflow-y: auto;     /* ✅ scroll interne de la liste des services */
+  margin: 6px 0 8px 30px;
+  padding-right: 6px;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* Scrollbar douce (optionnel) */
+.submenu-services::-webkit-scrollbar { width: 6px; }
+.submenu-services::-webkit-scrollbar-thumb { background: #cfd8e3; border-radius: 6px; }
+.submenu-services:hover::-webkit-scrollbar-thumb { background: #94a3b8; }
+
+/* Coupe proprement les libellés longs des services */
+.submenu-services a span {
+  display: inline-block;
+  max-width: 170px;     /* ajuste si tu veux plus large */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Évite qu'un parent cache la scrollbar */
+li.item { overflow: visible; }
+/* ==================== FIN PATCH SCROLL SIDEBAR ==================== */
+/* --- harmonisation visuelle des services avec les autres boutons --- */
+
+/* même “pill” que .item a */
+.service-item .service-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:175px;                 /* identique aux autres boutons */
+  padding:16px;
+  border-radius:12px;
+  text-decoration:none;
+  color:#fff;
+  transition:background .2s ease;
+}
+
+/* hover identique */
+.service-item .service-link:hover{
+  background:rgba(255,255,255,.1);
+}
+
+/* état actif identique aux autres .item.active a */
+.service-item.active .service-link{
+  background:rgba(255,255,255,.2);
+  pointer-events:none;
+}
+
+/* icône et libellé comme les autres */
+.service-item .service-link i{
+  font-size:18px;
+  width:20px;
+  text-align:center;
+}
+.service-item .service-link span{
+  display:inline-block;
+  max-width:170px;             /* coupe proprement */
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* espacement régulier entre services */
+.submenu-services .service-item + .service-item{ margin-top:4px; }
+
+/* --- scroll propre du sous‑menu (déjà corrigé, je le garde ici) --- */
+.submenu-services{
+  max-height:50vh;             /* ne masque pas Paramètres/Aide */
+  overflow-y:auto;
+  margin:6px 0 8px 30px;
+  padding-right:6px;
+}
+.submenu-services::-webkit-scrollbar{ width:6px; }
+.submenu-services::-webkit-scrollbar-thumb{ background:#cfd8e3;border-radius:6px; }
+.submenu-services:hover::-webkit-scrollbar-thumb{ background:#94a3b8; }
+
+/* la zone centrale du menu scrolle (patch déjà proposé) */
+.menu-items{
+  top:100px;
+  bottom:130px;
+  left:0; right:0;
+  overflow-y:auto;
+  align-items:stretch;          /* pas centré, largeur pleine */
+  padding-right:6px;
+}
+.sidebar.close .menu-items{ top:70px; bottom:90px; }
+/* ==== RESET d'urgence : rétablit le sidebar d'origine ==== */
+.menu-items {
+  position: absolute;
+  height: 100%;
+  left: auto; right: auto; top: auto; bottom: auto;  /* annule top/bottom forcés */
+  overflow: visible;                                  /* pas de scroll forcé ici */
+  align-items: center;
+  padding-right: 0;
+}
+.menu-footer { margin-top: 0; }                       /* annule le footer collé si ajouté */
+  /* ==== Services : même look que les autres boutons + scroll indépendant ==== */
+
+/* La liste des 15 services peut défiler sans impacter le reste */
+.submenu-services{
+  max-height: 50vh;          /* limite pour ne pas couvrir Paramètres/Aide */
+  overflow-y: auto;          /* ✅ scroll interne uniquement ici */
+  margin: 6px 0 8px 30px;    /* même alignement visuel */
+  padding-right: 6px;        /* un peu d'espace pour la scrollbar */
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* Scrollbar douce (facultatif) */
+.submenu-services::-webkit-scrollbar{ width: 6px; }
+.submenu-services::-webkit-scrollbar-thumb{ background:#cfd8e3; border-radius:6px; }
+.submenu-services:hover::-webkit-scrollbar-thumb{ background:#94a3b8; }
+
+/* Unifie le style d’un service avec les autres items */
+.submenu-services .service-item .service-link{
+  display:flex; align-items:center; gap:10px;
+  width:175px; padding:16px; border-radius:12px;
+  color:#fff; text-decoration:none;
+}
+.submenu-services .service-item .service-link:hover{
+  background: rgba(255,255,255,.1);
+}
+.submenu-services .service-item.active .service-link{
+  background: rgba(255,255,255,.2); pointer-events:none;
+}
+.submenu-services .service-item .service-link i{
+  font-size:18px; width:20px; text-align:center;
+}
+.submenu-services .service-item .service-link span{
+  display:inline-block; max-width:170px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* Évite qu'un parent coupe la scrollbar */
+li.item{ overflow: visible; }
+  
